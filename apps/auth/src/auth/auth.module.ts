@@ -1,0 +1,16 @@
+import { Module } from '@nestjs/common';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { AuthController } from './auth.controller';
+import { AuthHttpController } from './auth-http.controller';
+import { AuthService } from './auth.service';
+import { User } from './entities/user.entity';
+import { RedisModule } from '../redis/redis.module';
+
+@Module({
+  imports: [TypeOrmModule.forFeature([User]), RedisModule],
+  controllers: [AuthController, AuthHttpController],
+  providers: [AuthService],
+  exports: [AuthService],
+})
+export class AuthModule {}
+

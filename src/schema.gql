@@ -1,0 +1,25 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type Mutation {
+  reserveTicket(eventId: String!, seat: Float!, userId: String!): Ticket!
+}
+
+type Query {
+  tickets(eventId: String!): [Ticket!]!
+}
+
+type Ticket {
+  eventId: String!
+  id: ID!
+  seat: Int!
+  status: TicketStatus!
+  userId: String
+}
+
+enum TicketStatus {
+  AVAILABLE
+  RESERVED
+  SOLD
+}
